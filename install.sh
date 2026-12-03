@@ -26,7 +26,7 @@ while (($# > 0)); do
     shift
 done
 
-STOW_PACKAGES=(fish ghostty tmux rex bin starship atuin nvim)
+STOW_PACKAGES=(fish ghostty tmux rex bin starship atuin nvim omp)
 PACMAN_PACKAGES=(
     stow fish fzf atuin tmux ghostty jq starship fnm direnv zoxide eza
     neovim tree-sitter-cli git ripgrep fd lazygit clang stylua prettier

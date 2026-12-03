@@ -1,0 +1,23 @@
+modelRoles:
+  default: anthropic/claude-opus-5-5:medium
+  smol: cursor/grok-4.7:high
+  commit: cursor/default
+  plan: anthropic/claude-opus-5-5:medium
+symbolPreset: nerd
+composer:
+  shape: box
+theme:
+  dark: titanium
+  light: light
+setupVersion: 3
+codexResets:
+  autoRedeem5h: "no"
+  autoRedeemWeekly: "no"
+dev:
+  autoqaConsent: granted
+update:
+  auto: false
+tui:
+  vimMode: false
+claudeResets:
+  autoRedeem5h: "no"
