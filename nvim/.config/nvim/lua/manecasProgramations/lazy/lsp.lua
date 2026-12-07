@@ -74,10 +74,26 @@ return {
 				},
 			})
 
-            vim.lsp.config("qmlls", {
-                cmd = { "qmlls6" },
-            })
-            vim.lsp.enable("qmlls")
+			local oxlint_cmd = vim.lsp.config.oxlint.cmd
+			vim.lsp.config("oxlint", {
+				cmd = function(dispatchers, config)
+					local root = config.root_dir
+					if root then
+						local vp = vim.fs.joinpath(root, "node_modules", ".bin", "vp")
+						if vim.fn.executable(vp) == 1 then
+							return vim.lsp.rpc.start({ vp, "lint", "--lsp" }, dispatchers)
+						end
+					end
+
+					return oxlint_cmd(dispatchers, config)
+				end,
+			})
+			vim.lsp.enable("oxlint")
+
+			vim.lsp.config("qmlls", {
+				cmd = { "qmlls6" },
+			})
+			vim.lsp.enable("qmlls")
 
 			require("mason-lspconfig").setup({
 				ensure_installed = {
