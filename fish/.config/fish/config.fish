@@ -92,9 +92,8 @@ if status is-interactive
     abbr la 'ls -a'
     abbr lla 'ls -la'
 
-    abbr v 'nvim'
-    abbr e 'nvim'
-    abbr edit 'nvim'
+    alias v 'nvim'
+    alias edit 'nvim'
 
     alias clear "printf '\033[2J\033[3J\033[1;1H'"
     alias celar "printf '\033[2J\033[3J\033[1;1H'"
