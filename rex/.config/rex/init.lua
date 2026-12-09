@@ -16,7 +16,6 @@ rex.bind("ctrl+space>h", "pane.focus", { direction = "left" })
 rex.bind("repeat/h", "pane.focus", { direction = "left" })
 rex.bind("ctrl+space>l", "pane.focus", { direction = "right" })
 rex.bind("repeat/l", "pane.focus", { direction = "right" })
-rex.bind("ctrl+space>f", "client.tab.new")
 
 rex.bind("ctrl+1", "client.tab.goto", { index = 1 })
 rex.bind("ctrl+2", "client.tab.goto", { index = 2 })
@@ -24,6 +23,9 @@ rex.bind("ctrl+3", "client.tab.goto", { index = 3 })
 rex.bind("ctrl+4", "client.tab.goto", { index = 4 })
 rex.bind("ctrl+5", "client.tab.goto", { index = 5 })
 rex.bind("ctrl+6", "client.tab.goto", { index = 6 })
+
+rex.bind("cmd+k", "sessionizer")
+rex.bind("f1", "split_auto")
 
 local function sessionizer_layer(view)
 	if type(view) ~= "table" then
@@ -133,7 +135,8 @@ rex.action({
 	run = function(_, _)
 		local direction = "right"
 		local size = rex.block.call("com.superlogical.terminal", "size")
-		if type(size) == "table"
+		if
+			type(size) == "table"
 			and size.columns
 			and size.rows
 			and size.cell_width_px
@@ -151,5 +154,20 @@ rex.action({
 	end,
 })
 
-rex.bind("cmd+k", "sessionizer")
-rex.bind("f1", "split_auto")
+for _, program in ipairs({ "nvim", "lazygit", "codewip-tunnel" }) do
+	rex.set("resume.trust." .. program, {
+		command = { program },
+		detect = true,
+	})
+end
+
+rex.set("resume.trust.nvim-file", {
+	command = { "nvim", rex.match.any },
+	detect = true,
+})
+
+rex.set("resume.trust.ngrok", {
+	command = { "ngrok", rex.match.any, rex.match.any },
+	flags = { ["--url"] = { "keep", values = 1 } },
+	detect = true,
+})
